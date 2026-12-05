@@ -13,7 +13,6 @@ The paper evaluates on RadioMapSeer and UrbanRadio3D using unseen-transmitter-co
 - [RadioMapSeer](data/RadioMapSeer/)
 - [UrbanRadio3D](data/UrbanRadio3D/)
 
-The training scripts accept processed `.npz` samples and a CSV split manifest. See the [input format](data/README.md#processed-sample-format) and [example manifest](data/split_manifest.example.csv). The study's frozen splits, dataset conversion scripts, and checkpoints are planned for a follow-up after publication.
 
 ## Project structure
 
