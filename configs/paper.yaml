@@ -1,0 +1,102 @@
+experiment:
+  name: qrem_paper
+  seed: 0
+  output_dir: outputs/paper
+  provenance: real_evaluation
+
+data:
+  root: data/real
+  manifest: data/real/split_manifest.csv
+  dataset: RadioMapSeer
+  protocol: unseen_city
+  resolution: [256, 256]
+  scene_channels: 3
+  semantic_sign: 1.0
+  d0_m: 1.0
+  tx_heatmap_sigma_px: 4.0
+
+model:
+  autoencoder:
+    channels: [64, 128, 256, 256]
+    latent_channels: 4
+    compression: 8
+  scene_encoder:
+    channels: [32, 64, 128]
+    scene_dim: 128
+    spatial_dim: 32
+  unet:
+    base_channels: 128
+    channel_mult: [1, 2, 4, 4]
+    num_res_blocks: 2
+    attention_resolutions: [16, 8]
+    time_dim: 128
+  conditioning:
+    type: quantum
+    fourier_bands: 6
+    film_dim: 128
+    quantum:
+      qubits: 4
+      reupload_layers: 2
+      hidden_dim: 737
+      output_hidden_dim: 256
+      shots: null
+      depolarizing_probability: 0.0
+    classical:
+      hidden_dim: 550
+
+diffusion:
+  train_steps: 1000
+  sample_steps: 100
+  schedule: cosine
+  cosine_s: 0.008
+  ddim_eta: 0.0
+
+loss:
+  autoencoder:
+    reconstruction: 1.0
+    gradient: 0.10
+    ssim: 0.20
+  physics:
+    tx: 0.05
+    radial: 0.10
+    pair: 0.05
+    tx_radius_px: 3
+    radial_bins: 16
+    radial_margin_db: 0.0
+    min_radial_pixels: 32
+    pair_sigma_normalized: 0.02
+    boundary_dilation_px: 1
+    warmup_fraction: 0.20
+    snr_weight: sqrt_clipped
+
+training:
+  autoencoder:
+    epochs: 100
+    batch_size: 16
+    learning_rate: 0.0002
+    max_steps: null
+  diffusion:
+    epochs: 300
+    batch_size: 8
+    learning_rate: 0.0001
+    max_steps: null
+  physics:
+    epochs: 50
+    batch_size: 8
+    learning_rate: 0.00005
+    max_steps: null
+  optimizer: AdamW
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  num_workers: 4
+
+evaluation:
+  split: test
+  limit: null
+  seeds: [0, 1, 2, 3, 4]
+  quantum_shots: [128, 256, 512, 1024]
+  depolarizing_probabilities: [0.001, 0.005, 0.01]
+
+runtime:
+  device: auto
+  mixed_precision: true

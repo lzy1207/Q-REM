@@ -1,0 +1,2 @@
+dataset,protocol,city_id,scene_id,tx_id,tx_x,tx_y,split,path
+RadioMapSeer,unseen_city,city_00,scene_0001,tx_0001,128.0,96.0,train,samples/example.npz
