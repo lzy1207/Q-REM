@@ -8,12 +8,12 @@ Q-REM generates radio environment maps conditioned on a continuous transmitter c
 
 ## Datasets
 
-The paper evaluates on RadioMapSeer and UrbanRadio3D using unseen-transmitter-coordinate, spatial-block extrapolation, and unseen-city protocols. See the original providers for dataset access and usage terms.
+The paper evaluates on RadioMapSeer and UrbanRadio3D using unseen-transmitter-coordinate, spatial-block extrapolation, and unseen-city protocols. The dataset guides cover access, input preparation, and configuration.
 
-- [RadioMapSeer dataset and related IEEE DataPort collections](https://radiomapseer.github.io/index.html)
-- [UrbanRadio3D dataset](https://github.com/UNIC-Lab/UrbanRadio3D)
+- [RadioMapSeer](data/RadioMapSeer/)
+- [UrbanRadio3D](data/UrbanRadio3D/)
 
-The training scripts accept processed `.npz` samples and a CSV split manifest. See the [input format](data/README.md) and [example manifest](data/split_manifest.example.csv). The study's frozen splits, dataset conversion scripts, and checkpoints are planned for a follow-up after publication.
+The training scripts accept processed `.npz` samples and a CSV split manifest. See the [input format](data/README.md#processed-sample-format) and [example manifest](data/split_manifest.example.csv). The study's frozen splits, dataset conversion scripts, and checkpoints are planned for a follow-up after publication.
 
 ## Project structure
 
@@ -21,6 +21,7 @@ The training scripts accept processed `.npz` samples and a CSV split manifest. S
 | --- | --- |
 | `qrem/` | Data loading, propagation prior, autoencoder, latent diffusion, quantum conditioning, and physics-aware losses |
 | `configs/paper.yaml` | Full-size 256 × 256 training configuration |
+| `data/` | Dataset setup guides, input format, and example split manifest |
 | `scripts/` | Preprocessing, three-stage training, sampling, evaluation, and quantum diagnostics |
 | `tests/` | Unit tests for diffusion, models, physics, and quantum conditioning |
 
