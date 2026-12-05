@@ -1,0 +1,102 @@
+experiment:
+  name: qrem_smoke
+  seed: 7
+  output_dir: outputs/smoke
+  provenance: synthetic_smoke
+
+data:
+  root: data/smoke
+  manifest: data/smoke/split_manifest.csv
+  dataset: SyntheticQREM
+  protocol: smoke
+  resolution: [32, 32]
+  scene_channels: 3
+  semantic_sign: 1.0
+  d0_m: 1.0
+  tx_heatmap_sigma_px: 2.0
+
+model:
+  autoencoder:
+    channels: [8, 16, 24, 32]
+    latent_channels: 4
+    compression: 8
+  scene_encoder:
+    channels: [8, 16, 24]
+    scene_dim: 16
+    spatial_dim: 8
+  unet:
+    base_channels: 16
+    channel_mult: [1, 2]
+    num_res_blocks: 1
+    attention_resolutions: []
+    time_dim: 32
+  conditioning:
+    type: quantum
+    fourier_bands: 2
+    film_dim: 16
+    quantum:
+      qubits: 4
+      reupload_layers: 2
+      hidden_dim: 32
+      output_hidden_dim: 16
+      shots: null
+      depolarizing_probability: 0.0
+    classical:
+      hidden_dim: 32
+
+diffusion:
+  train_steps: 20
+  sample_steps: 4
+  schedule: cosine
+  cosine_s: 0.008
+  ddim_eta: 0.0
+
+loss:
+  autoencoder:
+    reconstruction: 1.0
+    gradient: 0.10
+    ssim: 0.20
+  physics:
+    tx: 0.05
+    radial: 0.10
+    pair: 0.05
+    tx_radius_px: 3
+    radial_bins: 4
+    radial_margin_db: 0.0
+    min_radial_pixels: 2
+    pair_sigma_normalized: 0.25
+    boundary_dilation_px: 1
+    warmup_fraction: 0.25
+    snr_weight: sqrt_clipped
+
+training:
+  autoencoder:
+    epochs: 1
+    batch_size: 2
+    learning_rate: 0.001
+    max_steps: 2
+  diffusion:
+    epochs: 1
+    batch_size: 2
+    learning_rate: 0.001
+    max_steps: 2
+  physics:
+    epochs: 1
+    batch_size: 2
+    learning_rate: 0.0005
+    max_steps: 2
+  optimizer: AdamW
+  weight_decay: 0.0
+  gradient_clip: 1.0
+  num_workers: 0
+
+evaluation:
+  split: test
+  limit: 2
+  seeds: [7]
+  quantum_shots: [128, 256, 512, 1024]
+  depolarizing_probabilities: [0.001, 0.005, 0.01]
+
+runtime:
+  device: auto
+  mixed_precision: false

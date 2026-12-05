@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+data/smoke/
+data/real/
+outputs/
+dist/
+*.pt
+*.pth
+*.ckpt
+
+.DS_Store
+*.egg-info/
